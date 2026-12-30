@@ -9,6 +9,10 @@ config/database.prod.php
 .DS_Store
 Thumbs.db
 
-# User uploads (keep folder structure)
-uploads/*
-!uploads/.gitkeep
+# Excluded directories
+candidDigital-card/
+cubit-card/
+current ui/
+stelanore-card/
+other tools/
+uploads/

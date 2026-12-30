@@ -1,0 +1,14 @@
+# Production DB credentials & env
+config/database.prod.php
+.env
+.env.*
+
+# Archives & temp files
+*.zip
+*.log
+.DS_Store
+Thumbs.db
+
+# User uploads (keep folder structure)
+uploads/*
+!uploads/.gitkeep

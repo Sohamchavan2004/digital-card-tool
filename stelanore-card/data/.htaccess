@@ -1,0 +1,11 @@
+# Block all direct HTTP requests to data folder via LiteSpeed/Apache rewrite
+RewriteEngine On
+RewriteRule .* - [F,L]
+
+# Fallback directives
+Order deny,allow
+Deny from all
+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>

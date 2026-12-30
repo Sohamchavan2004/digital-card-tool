@@ -1,0 +1,101 @@
+{
+  "version": "2.2",
+  "last_updated": "2026-11-14T12:00:00.000Z",
+  "brand": {
+    "name": "Stelanore Stela Care",
+    "company": "Stelanore Global Ventures",
+    "tagline": "Manufacturer & Exporters of Skin Care, Hair Care, Baby Care, Henna Products & Cosmetics & Perfumes",
+    "established": "1997",
+    "description": "Herbal and Natural Cosmetics, Skin Care, Henna & Export Range",
+    "gstn": "",
+    "address": "Cyber One (Green Scape), 1404, 14th Floor, Sector 30A, Vashi, Navi Mumbai – 400703, Maharashtra, India",
+    "hours": "Mon–Sat, 10:00am–6:00pm · Closed on Sundays",
+    "mapsUrl": "https://www.google.com/maps/place/Stelanore+Global+Ventures/@19.0676352,72.9903246,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7c12cb88cc2d5:0x71e8d775841a80cf!8m2!3d19.0676352!4d72.9928995!16s%2Fg%2F11swwv7lv3?entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
+    "website": "https://stelacare.com/"
+  },
+  "sections": {
+    "executive_switcher": true,
+    "stats_strip": true,
+    "bento_tiles": true,
+    "brochure_view": true,
+    "about_view": true,
+    "contact_view": true,
+    "inquiry_form": true,
+    "social_links": true
+  },
+  "stats": [
+    {
+      "val": "1997",
+      "lbl": "Established"
+    },
+    {
+      "val": "Herbal",
+      "lbl": "& Natural"
+    },
+    {
+      "val": "Manufacturer",
+      "lbl": "& Exporters"
+    }
+  ],
+  "executives": [
+    {
+      "id": "asha",
+      "first": "Asha",
+      "last": "Agarwal",
+      "role": "Founder and Managing Director",
+      "tag": "Founder",
+      "tel": "+919867624097",
+      "disp": "+91 98676 24097",
+      "email": "asha@stelanore.com",
+      "avatar": "photos/asha-avatar.jpg",
+      "photo": "photos/asha.jpg",
+      "bio": "Founded Stelanore in 1997 with a pioneering vision for herbal and natural wellness and chemical-free cosmetics. Leading formulation development, ethical sourcing, and manufacturing excellence for over 27 years."
+    },
+    {
+      "id": "khushi",
+      "first": "Khushi",
+      "last": "Agarwal",
+      "role": "Managing Director",
+      "tag": "Director",
+      "tel": "+917021420595",
+      "disp": "+91 70214 20595",
+      "email": "khushi@stelanore.com",
+      "avatar": "photos/khushi-avatar.jpg",
+      "photo": "photos/khushi.jpg",
+      "bio": "Leading international brand strategy, contemporary clean-beauty expansions, and global marketing. Fusing heritage herbal and natural principles with modern aesthetic standards across export territories."
+    },
+    {
+      "id": "dhruv",
+      "first": "Dhruv",
+      "last": "Devani",
+      "role": "Export Sales Manager",
+      "tag": "Sales",
+      "tel": "+919326448370",
+      "disp": "+91 93264 48370",
+      "email": "exportsales@stelanore.com",
+      "avatar": "photos/dhruv-avatar.jpg",
+      "photo": "photos/dhruv.jpg",
+      "bio": "Directs global supply chains, international shipping, export documentation, and partner accounts for distributors across the Middle East, Africa, Europe, and Asia."
+    }
+  ],
+  "social": {
+    "instagram": "https://www.instagram.com/stelanore.in/",
+    "instagramCare": "https://www.instagram.com/stelacare.in?vrfl=MTV0dXpvYnY5a2VsYg==",
+    "facebook": "https://www.facebook.com/stelanorebeautyproducts",
+    "linkedin": "https://www.linkedin.com/company/stelanore/",
+    "website": "https://stelanore.com/",
+    "phone1": "+91 98676 24097",
+    "phone1Raw": "+919867624097",
+    "phone2": "+91 93264 48370",
+    "phone2Raw": "+919326448370",
+    "email1": "contact@stelanore.com",
+    "email2": "stelanore@gmail.com"
+  },
+  "brochure": {
+    "title": "Brochure 2026",
+    "subtitle": "Herbal and Natural Cosmetics, Skin Care, Henna & Export Range",
+    "pages": "2 Official Brochures · Export Range",
+    "pdfUrl": "Stelanore-Stela-Care-Brochure-2026.pdf",
+    "coverImg": "photos/brochure-cover.jpg?v=20261116henna"
+  }
+}

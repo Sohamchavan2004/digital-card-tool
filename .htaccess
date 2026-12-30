@@ -1,0 +1,15 @@
+Options -Indexes
+RewriteEngine On
+
+# Block direct access to internal directories
+RewriteRule ^(config|database|includes)/ - [F,L]
+
+# Clean URLs for Public Digital Cards: /card/{slug}
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^card/([a-zA-Z0-9_-]+)/?$ public-card.php?slug=$1 [QSA,L]
+
+# Clean URLs for Admin, Client, Login
+RewriteRule ^admin/?$ admin.php [L]
+RewriteRule ^client/?$ client.php [L]
+RewriteRule ^login/?$ login.php [L]

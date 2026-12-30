@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="Get started message illustration">
+  <defs>
+    <radialGradient id="glow" cx="72%" cy="38%" r="55%">
+      <stop offset="0" stop-color="#32b47c" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#020303" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#32b47c" stroke-opacity="0.08"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="700" fill="#020303"/>
+  <rect width="1200" height="700" fill="url(#grid)"/>
+  <rect width="1200" height="700" fill="url(#glow)"/>
+
+  <!-- Incoming message bubble -->
+  <g transform="translate(560 120)">
+    <rect width="380" height="120" rx="28" fill="#101213" stroke="#32b47c" stroke-opacity="0.45" stroke-width="3"/>
+    <rect x="36" y="38" width="220" height="16" rx="8" fill="#ffffff" fill-opacity="0.55"/>
+    <rect x="36" y="70" width="150" height="14" rx="7" fill="#ffffff" fill-opacity="0.25"/>
+  </g>
+
+  <!-- Reply bubble with send button -->
+  <g transform="translate(700 290)">
+    <rect width="400" height="120" rx="28" fill="#0f2318" stroke="#32b47c" stroke-width="4"/>
+    <rect x="36" y="40" width="200" height="16" rx="8" fill="#6cc39c" fill-opacity="0.8"/>
+    <rect x="36" y="70" width="130" height="14" rx="7" fill="#6cc39c" fill-opacity="0.35"/>
+    <circle cx="335" cy="60" r="38" fill="#32b47c"/>
+    <path d="M318 60 H352 M338 46 L352 60 L338 74" fill="none" stroke="#020303" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Typing dots -->
+  <g fill="#32b47c">
+    <circle cx="610" cy="470" r="10" fill-opacity="0.9"/>
+    <circle cx="645" cy="470" r="10" fill-opacity="0.6"/>
+    <circle cx="680" cy="470" r="10" fill-opacity="0.3"/>
+  </g>
+</svg>

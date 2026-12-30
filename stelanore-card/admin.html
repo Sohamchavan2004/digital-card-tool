@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stelanore Stela Care | Card Admin Console &amp; Mini CRM</title>
+  <meta name="description" content="Central management console for Stelanore Stela Care digital card: live analytics, lead CRM, feature switchboard, and content editor.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FAE3EB">
+  <meta name="theme-color" content="#FAE3EB" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#B3065F" media="(prefers-color-scheme: dark)">
+  <meta name="msapplication-navbutton-color" content="#FAE3EB">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="photos/favicon-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="96x96" href="photos/favicon-96.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="photos/favicon-192.png?v=2">
+  <link rel="icon" type="image/png" sizes="512x512" href="photos/favicon-512.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="photos/apple-touch-icon.png?v=2">
+  <link rel="shortcut icon" href="favicon.ico?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css?v=20261116c">
+</head>
+<body>
+
+  <!-- ================= ADMIN LOGIN SCREEN ================= -->
+  <main class="login-wrapper" id="admin-login-view">
+    <div class="login-card">
+      <div class="login-brand-head">
+        <div class="login-logo-box">
+          <img src="photos/logo.png" alt="Stelanore Stela Care" class="login-logo">
+        </div>
+        <h1 class="login-title">Card Studio &amp; CRM Admin</h1>
+        <p class="login-sub">Manage client leads, executive profiles, catalogue assets &amp; live analytics</p>
+      </div>
+
+      <form id="admin-login-form" class="login-form" novalidate>
+        <div class="form-group">
+          <label for="admin-email-input" class="form-label">Email Address</label>
+          <input 
+            type="email" 
+            id="admin-email-input" 
+            class="form-input" 
+            placeholder="admin@gmail.com" 
+            value="admin@gmail.com"
+            required 
+            autocomplete="email"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="admin-password-input" class="form-label">Password</label>
+          <input 
+            type="password" 
+            id="admin-password-input" 
+            class="form-input" 
+            placeholder="Enter password (default: admin123)" 
+            required 
+            autocomplete="current-password"
+          >
+        </div>
+
+        <div class="login-error-alert" id="login-error-alert" hidden style="display: none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span id="login-error-text">Incorrect email or password.</span>
+        </div>
+
+        <button type="submit" class="btn-login-submit" id="admin-login-btn">
+          <span>Sign In to Console</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </form>
+
+      <div class="login-footer">
+        <a href="index.html" class="login-back-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back to Public Digital Card</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= AUTHENTICATED DASHBOARD VIEW ================= -->
+  <div class="admin-wrapper" id="admin-dashboard-view" style="display: none;">
+    
+    <!-- Top Admin Header -->
+    <header class="admin-header">
+      <div class="header-left">
+        <div class="header-brand-block">
+          <img src="photos/logo.png" alt="Stelanore" class="admin-logo">
+          <div>
+            <h1 class="admin-h1">Stelanore Stela Care</h1>
+            <p class="admin-subtitle">Digital Card Management Studio &amp; Mini CRM Engine</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn-admin btn-ghost" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span>View Public Card</span>
+        </a>
+
+        <div class="security-badge" id="storage-status-badge">
+          <span class="status-dot"></span>
+          <span id="storage-status-text">Connected</span>
+        </div>
+
+        <button type="button" class="btn-admin btn-outline" id="export-json-btn" title="Download backup of all card data">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Backup JSON</span>
+        </button>
+
+        <button type="button" class="btn-admin btn-signout" id="admin-logout-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Admin Navigation Tabs: 4 Master Tabs -->
+    <nav class="admin-nav-tabs" aria-label="Admin Navigation Tabs">
+      <button type="button" class="admin-tab-nav-btn active" id="btn-tab-insights" data-admin-panel="insights">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        <span>Analytics &amp; Insights</span>
+      </button>
+
+      <button type="button" class="admin-tab-nav-btn" id="btn-tab-crm" data-admin-panel="crm">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        <span>Mini CRM Inquiries <span class="badge-count" id="crm-total-badge">0</span></span>
+      </button>
+
+      <button type="button" class="admin-tab-nav-btn" id="btn-tab-switchboard" data-admin-panel="switchboard">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="5" width="22" height="14" rx="7" ry="7"></rect><circle cx="8" cy="12" r="3"></circle></svg>
+        <span>Modular Switchboard</span>
+      </button>
+
+      <button type="button" class="admin-tab-nav-btn" id="btn-tab-content" data-admin-panel="content">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+        <span>Content &amp; Executives</span>
+      </button>
+    </nav>
+
+    <!-- ================= PANEL 1: ANALYTICS & INSIGHTS ================= -->
+    <div class="admin-panel-section active-panel" id="panel-insights">
+      <section class="kpi-grid" aria-label="Key metrics">
+        <div class="kpi-card highlight-pink">
+          <div class="kpi-icon-row">
+            <span class="kpi-title">Total Card Views</span>
+            <span class="kpi-badge">Live</span>
+          </div>
+          <div class="kpi-num" id="kpi-views">0</div>
+          <div class="kpi-sub">Total card visits logged</div>
+        </div>
+
+        <div class="kpi-card highlight-gold">
+          <div class="kpi-icon-row">
+            <span class="kpi-title">CRM Inquiries</span>
+            <span class="kpi-badge" id="kpi-leads-badge">New</span>
+          </div>
+          <div class="kpi-num" id="kpi-leads">0</div>
+          <div class="kpi-sub">Total inbound leads</div>
+        </div>
+
+        <div class="kpi-card highlight-green">
+          <div class="kpi-icon-row">
+            <span class="kpi-title">Form Conversions</span>
+            <span class="kpi-badge" style="background:#10b981; color:#fff;">Converted</span>
+          </div>
+          <div class="kpi-num" id="kpi-form-conversions">0</div>
+          <div class="kpi-sub">Contact form submissions</div>
+        </div>
+
+        <div class="kpi-card highlight-blue">
+          <div class="kpi-icon-row">
+            <span class="kpi-title">Brochure Downloads</span>
+            <span class="kpi-badge">PDF</span>
+          </div>
+          <div class="kpi-num" id="kpi-brochure">0</div>
+          <div class="kpi-sub">2026 Catalogue downloads</div>
+        </div>
+
+        <div class="kpi-card highlight-green">
+          <div class="kpi-icon-row">
+            <span class="kpi-title">WhatsApp Chats</span>
+            <span class="kpi-badge">Direct</span>
+          </div>
+          <div class="kpi-num" id="kpi-whatsapp">0</div>
+          <div class="kpi-sub">Executive chat clicks</div>
+        </div>
+
+        <div class="kpi-card highlight-purple">
+          <div class="kpi-icon-row">
+            <span class="kpi-title">Direct Calls</span>
+            <span class="kpi-badge">Phone</span>
+          </div>
+          <div class="kpi-num" id="kpi-calls">0</div>
+          <div class="kpi-sub">Phone dial triggers</div>
+        </div>
+
+        <div class="kpi-card highlight-teal">
+          <div class="kpi-icon-row">
+            <span class="kpi-title">Contact Saves (vCard)</span>
+            <span class="kpi-badge">vCard</span>
+          </div>
+          <div class="kpi-num" id="kpi-vcard">0</div>
+          <div class="kpi-sub">Saved to phone address book</div>
+        </div>
+      </section>
+
+      <!-- Unified Visitor Intelligence & Telemetry Stream -->
+      <section class="dash-card">
+        <div class="dash-card-header" style="flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <h2 class="dash-h2">Visitor Intelligence &amp; Telemetry Stream</h2>
+              <span class="badge-count" id="analytics-total-count" style="background: rgba(0, 71, 29, 0.1); color: #00471D; font-weight: 700; padding: 2px 10px; border-radius: 9999px; font-size: 12px;">0 events</span>
+            </div>
+            <p class="dash-desc">Live chronological stream tracking every visitor interaction, approximate location, device and telemetry in real time.</p>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <!-- Real-time Search Input -->
+            <div style="position: relative; display: flex; align-items: center;">
+              <input type="text" id="analytics-search-input" placeholder="Search event, location, IP, device..." class="filter-search-input" style="height: 36px; padding: 0 12px 0 32px; border-radius: 20px; border: 1px solid rgba(0,0,0,0.14); font-size: 12.5px; width: 230px; outline: none; background: #fff;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position: absolute; left: 10px; color: #888; pointer-events: none;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </div>
+
+            <!-- Category Filter Dropdown -->
+            <select id="analytics-category-filter" class="filter-select" style="height: 36px; padding: 0 12px; border-radius: 20px; border: 1px solid rgba(0,0,0,0.14); font-size: 12.5px; background: #fff; cursor: pointer; color: #1a1a1a;">
+              <option value="all">All Categories</option>
+              <option value="Visit">Card Views</option>
+              <option value="Brochure">Brochures</option>
+              <option value="Contact">WhatsApp, Calls &amp; Form</option>
+              <option value="Executive">Executive Switch</option>
+              <option value="CRM">Lead Inquiries</option>
+            </select>
+
+            <!-- Export Sheet Button -->
+            <button type="button" class="btn-admin btn-outline btn-sm" id="btn-export-analytics-sheet" title="Export Activity to Excel / Spreadsheet">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="15" y1="3" x2="15" y2="21"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+              <span>Export Sheet</span>
+            </button>
+
+            <!-- Export CSV Button -->
+            <button type="button" class="btn-admin btn-outline btn-sm" id="btn-export-analytics-csv" title="Export Activity to CSV">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>Export CSV</span>
+            </button>
+
+            <!-- Refresh Button -->
+            <button type="button" class="btn-admin btn-ghost btn-sm" id="btn-refresh-analytics">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+              <span>Refresh</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="overflow-x: auto; width: 100%;">
+          <table class="data-table" id="analytics-master-table" style="min-width: 900px; width: 100%;">
+            <thead>
+              <tr>
+                <th style="width: 44px; text-align: center;"></th>
+                <th style="width: 18%;">DATE &amp; TIME</th>
+                <th style="width: 22%;">ACTION / EVENT</th>
+                <th style="width: 13%;">CATEGORY</th>
+                <th style="width: 13%;">TRAFFIC SOURCE</th>
+                <th style="width: 22%;">LOCATION</th>
+                <th style="width: 12%;">DEVICE</th>
+              </tr>
+            </thead>
+            <tbody id="analytics-master-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Analytics Client-Side Pagination Toolbar -->
+        <div class="analytics-pagination-bar" id="analytics-pagination" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; border-top: 1px solid rgba(0,0,0,0.06); background: #faf9f7; flex-wrap: wrap; gap: 12px;">
+          <div class="pagination-info" style="font-size: 12.5px; color: #666;">
+            Showing <strong id="pagination-start-range" style="color: #1a1a1a;">0</strong>–<strong id="pagination-end-range" style="color: #1a1a1a;">0</strong> of <strong id="pagination-total-count" style="color: #1a1a1a;">0</strong> events
+          </div>
+
+          <div class="pagination-controls" style="display: flex; align-items: center; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #666; margin-right: 6px;">
+              <span>Rows per page:</span>
+              <select id="analytics-page-size" style="padding: 4px 8px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.15); font-size: 12px; background: #fff; cursor: pointer;">
+                <option value="15" selected>15</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn-pagination" id="btn-page-first" title="First Page" disabled style="padding: 5px 11px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.14); background: #fff; cursor: pointer; font-size: 12px; font-weight: 600;">First</button>
+            <button type="button" class="btn-pagination" id="btn-page-prev" title="Previous Page" disabled style="padding: 5px 11px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.14); background: #fff; cursor: pointer; font-size: 12px; font-weight: 600;">Previous</button>
+            
+            <span id="pagination-page-indicator" style="font-size: 12.5px; font-weight: 700; color: #1a1a1a; padding: 0 6px;">Page 1 of 1</span>
+
+            <button type="button" class="btn-pagination" id="btn-page-next" title="Next Page" disabled style="padding: 5px 11px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.14); background: #fff; cursor: pointer; font-size: 12px; font-weight: 600;">Next</button>
+            <button type="button" class="btn-pagination" id="btn-page-last" title="Last Page" disabled style="padding: 5px 11px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.14); background: #fff; cursor: pointer; font-size: 12px; font-weight: 600;">Last</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= PANEL 2: MINI CRM INQUIRIES ================= -->
+    <div class="admin-panel-section" id="panel-crm" style="display: none;">
+      <section class="dash-card">
+        <div class="dash-card-header">
+          <div>
+            <h2 class="dash-h2">Mini CRM Inquiries &amp; Buyer Leads</h2>
+            <p class="dash-desc">Manage inbound buyer requests, sample orders, bulk export queries, and follow-ups</p>
+          </div>
+          <div class="crm-header-actions">
+            <button type="button" class="btn-admin btn-outline btn-sm" id="btn-export-crm-sheet" title="Export Inquiries to Excel / Spreadsheet">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="15" y1="3" x2="15" y2="21"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+              <span>Export Sheet</span>
+            </button>
+            <button type="button" class="btn-admin btn-outline btn-sm" id="btn-export-crm-csv" title="Export Inquiries to CSV">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>Export CSV</span>
+            </button>
+            <button type="button" class="btn-admin btn-ghost btn-sm" id="btn-refresh-crm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+              <span>Refresh</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- CRM Toolbar: Filters & Search -->
+        <div class="crm-toolbar">
+          <div class="crm-filter-tabs" id="crm-filter-tabs">
+            <button type="button" class="filter-tab-btn active" data-filter="all">All Inquiries <span class="badge-count" id="badge-crm-all" style="display:none; font-size:11px; padding:1px 6px; border-radius:10px; background:#e5e7eb; color:#374151; margin-left:4px;">0</span></button>
+            <button type="button" class="filter-tab-btn" data-filter="new">New <span class="badge-count" id="badge-crm-new" style="display:none; font-size:11px; padding:1px 6px; border-radius:10px; background:#fde68a; color:#92400e; margin-left:4px;">0</span></button>
+            <button type="button" class="filter-tab-btn" data-filter="contacted">Contacted <span class="badge-count" id="badge-crm-contacted" style="display:none; font-size:11px; padding:1px 6px; border-radius:10px; background:#bae6fd; color:#0369a1; margin-left:4px;">0</span></button>
+            <button type="button" class="filter-tab-btn" data-filter="converted">Converted <span class="badge-count" id="badge-crm-converted" style="display:none; font-size:11px; padding:1px 6px; border-radius:10px; background:#bbf7d0; color:#15803d; margin-left:4px;">0</span></button>
+            <button type="button" class="filter-tab-btn" data-filter="abandoned" style="color: #991b1b;">Abandoned Forms <span class="badge-count" id="badge-crm-abandoned" style="display:none; font-size:11px; padding:1px 6px; border-radius:10px; background:#ef4444; color:#fff; margin-left:4px;">0</span></button>
+            <button type="button" class="filter-tab-btn" data-filter="archived">Archived <span class="badge-count" id="badge-crm-archived" style="display:none; font-size:11px; padding:1px 6px; border-radius:10px; background:#f3f4f6; color:#6b7280; margin-left:4px;">0</span></button>
+          </div>
+
+          <div class="crm-search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="crm-search-input" placeholder="Search by name, phone, email, service..." class="crm-search-field">
+          </div>
+        </div>
+
+        <!-- Leads Table -->
+        <div class="table-wrap" style="overflow-x: auto; width: 100%;">
+          <table class="data-table" id="crm-leads-table" style="min-width: 960px; width: 100%;">
+            <thead>
+              <tr>
+                <th style="width: 44px; text-align: center;"></th>
+                <th style="width: 16%;">DATE / TIME</th>
+                <th style="width: 18%;">CLIENT NAME</th>
+                <th style="width: 16%;">PHONE / WHATSAPP</th>
+                <th style="width: 18%;">EMAIL</th>
+                <th style="width: 16%;">INTEREST / PRODUCT</th>
+                <th style="width: 12%;">STATUS</th>
+                <th style="width: 60px; text-align: center;">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="crm-leads-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= PANEL 3: MODULAR SWITCHBOARD ================= -->
+    <div class="admin-panel-section" id="panel-switchboard" style="display: none;">
+      <section class="dash-card">
+        <div class="dash-card-header">
+          <div>
+            <h2 class="dash-h2">Modular Section Switchboard</h2>
+            <p class="dash-desc">Instantly toggle public card components on or off without writing any code</p>
+          </div>
+          <button type="button" class="btn-admin btn-primary" id="btn-save-switchboard">
+            <span>Save Switchboard</span>
+          </button>
+        </div>
+
+        <div class="switchboard-grid">
+          <div class="switch-item">
+            <div class="switch-info">
+              <span class="switch-title">Executive Switcher</span>
+              <span class="switch-sub">Show tabs to toggle between Asha, Khushi &amp; Dhruv with dynamic vCard generation</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="sw-executive_switcher">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="switch-item">
+            <div class="switch-info">
+              <span class="switch-title">Heritage &amp; Trust Stats</span>
+              <span class="switch-sub">Display the 3-column stats strip (1997 Established, Herbal and Natural, Manufacturer &amp; Exporters)</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="sw-stats_strip">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="switch-item">
+            <div class="switch-info">
+              <span class="switch-title">Bento Navigation Tiles</span>
+              <span class="switch-sub">Show Brochure 2026, About Us, and Get in Touch navigation cards on the home card</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="sw-bento_tiles">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="switch-item">
+            <div class="switch-info">
+              <span class="switch-title">Official Brochure View</span>
+              <span class="switch-sub">Enable 76-page 2026 Catalogue view, highlights breakdown, and direct PDF download button</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="sw-brochure_view">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="switch-item">
+            <div class="switch-info">
+              <span class="switch-title">Heritage Story &amp; Leadership</span>
+              <span class="switch-sub">Enable About section with brand story, certifications, and executive leadership bios</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="sw-about_view">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="switch-item">
+            <div class="switch-info">
+              <span class="switch-title">Contact &amp; Corporate Office View</span>
+              <span class="switch-sub">Display Navi Mumbai headquarters address, GSTN, direct phone numbers, and Google Maps link</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="sw-contact_view">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="switch-item">
+            <div class="switch-info">
+              <span class="switch-title">Inquiry Form &amp; Mini CRM Submission</span>
+              <span class="switch-sub">Allow visitors to submit direct inquiries with automatic delivery to CRM and prefilled WhatsApp/Email</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="sw-inquiry_form">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="switch-item">
+            <div class="switch-info">
+              <span class="switch-title">Branded Social Icons Strip</span>
+              <span class="switch-sub">Display vibrant branded links for Instagram, Facebook, LinkedIn, and Official Website</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="sw-social_links">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= PANEL 4: CONTENT & EXECUTIVES EDITOR ================= -->
+    <div class="admin-panel-section" id="panel-content" style="display: none;">
+      <!-- Corporate Details -->
+      <section class="dash-card">
+        <div class="dash-card-header">
+          <div>
+            <h2 class="dash-h2">Brand &amp; Corporate Identity</h2>
+            <p class="dash-desc">Company information, legal business identity, headquarters address &amp; GSTN</p>
+          </div>
+        </div>
+
+        <form id="brand-form" class="cms-form-grid">
+          <div class="cms-field">
+            <label class="cms-label">Brand Name</label>
+            <input type="text" id="cfg-brand-name" class="cms-input" required>
+          </div>
+
+          <div class="cms-field">
+            <label class="cms-label">Company Legal Entity</label>
+            <input type="text" id="cfg-brand-company" class="cms-input" required>
+          </div>
+
+          <div class="cms-field cms-full">
+            <label class="cms-label">Tagline &amp; Est. Year</label>
+            <input type="text" id="cfg-brand-tagline" class="cms-input" required>
+          </div>
+
+          <div class="cms-field cms-full">
+            <label class="cms-label">Registered Office &amp; Facility Address</label>
+            <textarea id="cfg-brand-address" rows="2" class="cms-input" required></textarea>
+          </div>
+
+          <div class="cms-field">
+            <label class="cms-label">GSTN Number</label>
+            <input type="text" id="cfg-brand-gstn" class="cms-input" required>
+          </div>
+
+          <div class="cms-field">
+            <label class="cms-label">Office Working Hours</label>
+            <input type="text" id="cfg-brand-hours" class="cms-input" required>
+          </div>
+
+          <div class="cms-field cms-full">
+            <label class="cms-label">Google Maps Link</label>
+            <input type="url" id="cfg-brand-maps" class="cms-input" required>
+          </div>
+
+          <div class="cms-field cms-full">
+            <label class="cms-label">Official Website URL</label>
+            <input type="url" id="cfg-brand-website" class="cms-input" required>
+          </div>
+        </form>
+      </section>
+
+      <!-- Executive Leadership Manager -->
+      <section class="dash-card">
+        <div class="dash-card-header">
+          <div>
+            <h2 class="dash-h2">Executive Leadership Team</h2>
+            <p class="dash-desc">Add or modify leadership team members, titles, direct lines, emails, and bios</p>
+          </div>
+          <button type="button" class="btn-admin btn-outline btn-sm" id="btn-add-executive">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span>Add Executive</span>
+          </button>
+        </div>
+
+        <div id="executives-container" class="executives-editor-list">
+          <!-- Dynamically populated executive cards -->
+        </div>
+      </section>
+
+      <!-- Brochure & Catalogue Settings -->
+      <section class="dash-card">
+        <div class="dash-card-header">
+          <div>
+            <h2 class="dash-h2">Brochure &amp; Export Catalogue Settings</h2>
+            <p class="dash-desc">Configure PDF download file, catalogue cover, and badge text</p>
+          </div>
+        </div>
+
+        <form id="brochure-form" class="cms-form-grid">
+          <div class="cms-field">
+            <label class="cms-label">Brochure Title</label>
+            <input type="text" id="cfg-brochure-title" class="cms-input" required>
+          </div>
+
+          <div class="cms-field">
+            <label class="cms-label">Pages / Badge Tag</label>
+            <input type="text" id="cfg-brochure-pages" class="cms-input" required>
+          </div>
+
+          <div class="cms-field cms-full">
+            <label class="cms-label">Subtitle Description</label>
+            <input type="text" id="cfg-brochure-subtitle" class="cms-input" required>
+          </div>
+
+          <div class="cms-field">
+            <label class="cms-label">PDF File Path / Download URL</label>
+            <input type="text" id="cfg-brochure-pdf" class="cms-input" required>
+          </div>
+
+          <div class="cms-field">
+            <label class="cms-label">Cover Image Path</label>
+            <input type="text" id="cfg-brochure-cover" class="cms-input" required>
+          </div>
+        </form>
+      </section>
+
+      <!-- Save Floating Action -->
+      <div class="cms-save-strip">
+        <button type="button" class="btn-admin btn-primary btn-lg" id="btn-save-all-cms">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+          <span>Save All Changes to Live Card</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="admin-toast" id="admin-toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="admin-toast-text">Changes saved successfully</span>
+  </div>
+
+  <!-- Lead Notes Modal -->
+  <div class="modal-backdrop" id="lead-notes-modal" style="display: none;">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-lead-name">Client Notes</h3>
+        <button type="button" class="btn-close-modal" id="btn-close-notes-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-sub" id="modal-lead-meta"></p>
+        <div class="form-group">
+          <label class="form-label">Internal Follow-Up Notes</label>
+          <textarea id="modal-notes-textarea" rows="4" class="cms-input" placeholder="Add follow-up notes, quotes discussed, sample tracking details..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Inquiry Status</label>
+          <select id="modal-status-select" class="cms-input">
+            <option value="new">New Inquiry</option>
+            <option value="contacted">Contacted / Sample Sent</option>
+            <option value="converted">Converted / Order Placed</option>
+            <option value="abandoned">Abandoned Form</option>
+            <option value="archived">Archived</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-admin btn-ghost" id="btn-cancel-modal">Cancel</button>
+        <button type="button" class="btn-admin btn-primary" id="btn-save-modal-notes">Save Notes &amp; Status</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Deep Telemetry & Visitor Details Modal (Row Click) -->
+  <div class="modal-backdrop" id="analytics-event-modal" style="display: none;">
+    <div class="modal-box" style="max-width: 620px; width: 100%; max-height: 90vh; overflow-y: auto;">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="modal-telemetry-title" style="font-size: 19px;">Visitor &amp; System Telemetry</h3>
+          <p class="modal-sub" id="modal-telemetry-sub" style="margin: 3px 0 0 0; font-size: 12px; color: var(--ink-muted);">Deep telemetry audit log for this card interaction</p>
+        </div>
+        <button type="button" class="btn-close-modal" id="btn-close-telemetry-modal">&times;</button>
+      </div>
+
+      <div class="modal-body" style="display: flex; flex-direction: column; gap: 14px;">
+        <!-- Top Metrics Cards -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px;">
+          <div style="background: #f7f5f3; padding: 10px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.06);">
+            <div style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px; color: #777; font-weight: 700;">Event Type</div>
+            <div style="font-size: 13.5px; font-weight: 800; color: #00471D; margin-top: 2px;" id="tel-event-type">—</div>
+          </div>
+          <div style="background: #f7f5f3; padding: 10px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.06);">
+            <div style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px; color: #777; font-weight: 700;">Device</div>
+            <div style="font-size: 13.5px; font-weight: 800; color: #1a1a1a; margin-top: 2px;" id="tel-device">—</div>
+          </div>
+          <div style="background: #f7f5f3; padding: 10px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.06);">
+            <div style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px; color: #777; font-weight: 700;">Operating System</div>
+            <div style="font-size: 13.5px; font-weight: 800; color: #00471D; margin-top: 2px;" id="tel-os">—</div>
+          </div>
+          <div style="background: #f7f5f3; padding: 10px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.06);">
+            <div style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px; color: #777; font-weight: 700;">Browser</div>
+            <div style="font-size: 13.5px; font-weight: 800; color: #1a1a1a; margin-top: 2px;" id="tel-browser">—</div>
+          </div>
+        </div>
+
+        <!-- Property List -->
+        <div style="border: 1px solid var(--border-linen); border-radius: 10px; overflow: hidden; background: #fff;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 12.5px;">
+            <tbody>
+              <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+                <td style="padding: 9px 12px; width: 34%; font-weight: 700; color: #555; background: #faf9f7;">Action / Target</td>
+                <td style="padding: 9px 12px; font-weight: 700; color: #00471D;" id="tel-action">—</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+                <td style="padding: 9px 12px; font-weight: 700; color: #555; background: #faf9f7;">Category</td>
+                <td style="padding: 9px 12px; font-weight: 600; color: #1a1a1a;" id="tel-category">—</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+                <td style="padding: 9px 12px; font-weight: 700; color: #555; background: #faf9f7;">Visitor IP Address</td>
+                <td style="padding: 9px 12px;"><code style="font-family: var(--font-mono); font-size: 12px; background: rgba(0,0,0,0.05); padding: 2px 7px; border-radius: 4px; color: #1a1a1a;" id="tel-ip">—</code></td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+                <td style="padding: 9px 12px; font-weight: 700; color: #555; background: #faf9f7;">Approx Location</td>
+                <td style="padding: 9px 12px; font-weight: 600; color: #1a1a1a;" id="tel-location">—</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+                <td style="padding: 9px 12px; font-weight: 700; color: #555; background: #faf9f7;">City &amp; Country</td>
+                <td style="padding: 9px 12px; color: #333;" id="tel-country">—</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+                <td style="padding: 9px 12px; font-weight: 700; color: #555; background: #faf9f7;">Client Timezone</td>
+                <td style="padding: 9px 12px; font-family: var(--font-mono); font-size: 11.5px; color: #555;" id="tel-timezone">—</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+                <td style="padding: 9px 12px; font-weight: 700; color: #555; background: #faf9f7;">Date &amp; Time (Local)</td>
+                <td style="padding: 9px 12px; color: #1a1a1a;" id="tel-timestamp-local">—</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+                <td style="padding: 9px 12px; font-weight: 700; color: #555; background: #faf9f7;">ISO 8601 (UTC)</td>
+                <td style="padding: 9px 12px; font-family: var(--font-mono); font-size: 11px; color: #666;" id="tel-timestamp-utc">—</td>
+              </tr>
+              <tr>
+                <td style="padding: 9px 12px; font-weight: 700; color: #555; background: #faf9f7;">Traffic Source</td>
+                <td style="padding: 9px 12px; color: #1a1a1a;" id="tel-source">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Raw User-Agent Box -->
+        <div>
+          <div style="font-size: 11px; font-weight: 700; color: #555; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px;">Raw User-Agent Header</div>
+          <div id="tel-user-agent" style="font-family: var(--font-mono); font-size: 11px; color: #444; background: #f7f5f3; border: 1px solid rgba(0,0,0,0.08); padding: 8px 10px; border-radius: 6px; word-break: break-all; max-height: 70px; overflow-y: auto; line-height: 1.4;">—</div>
+        </div>
+      </div>
+
+      <div class="modal-footer" style="margin-top: 16px;">
+        <button type="button" class="btn-admin btn-outline btn-sm" id="btn-copy-telemetry-json">Copy Raw JSON</button>
+        <button type="button" class="btn-admin btn-primary btn-sm" id="btn-close-telemetry-modal-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="api_client.js"></script>
+  <script src="content_store.js"></script>
+  <script src="analytics.js?v=20261116b"></script>
+  <script src="admin.js?v=20261121b"></script>
+</body>
+</html>
+

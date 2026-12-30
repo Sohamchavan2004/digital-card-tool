@@ -1,5 +1,6 @@
 # Production DB credentials & env
 config/database.prod.php
+database/seed.php
 .env
 .env.*
 
